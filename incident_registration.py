@@ -2,6 +2,11 @@
 
 # phase -1 ==> Employee & Incident Registration
 
+"""
+It collects employee details and initial incident information from the user, 
+stores them in a tuple and a dictionary respectively, and prints formatted confirmation records before ending.
+"""
+
 print("\n==============================================")
 print("     IT INCIDENT INTELLIGENCE PLATFORM")
 print("==============================================")
