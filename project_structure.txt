@@ -1,0 +1,68 @@
+================================================================================
+  FILE 1: 2nd_project.py  (Standalone Phase 1 — Registration Only)
+  FILE 2: phase_2-of_project.py  (Complete Pipeline — Phases 1 to 4)
+================================================================================
+
+                                    [ START ]
+                                        │
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 1: EMPLOYEE & INCIDENT REGISTRATION  (2nd_project.py & phase_2...)     │
+│                                                                              │
+│  1. Collect Employee Inputs ──► Store in immutable tuple: `employee`         │
+│     (ID, Name, Dept, Phone, Email, Location)                                 │
+│                                                                              │
+│  2. Collect Incident Inputs ──► Store in dictionary: `incident`              │
+│     (Incident ID, Problem, Manual Team, Category, Priority, Status="open")   │
+│                                                                              │
+│  3. Print Formatted Employee & Incident Confirmation Records                 │
+└───────────────────────────────────────┬──────────────────────────────────────┘
+                                        │
+                      ┌─────────────────┴─────────────────┐
+                      ▼                                   ▼
+         [ 2nd_project.py ENDS ]        ┌──────────────────────────────────────┐
+                                        │ PHASE 2: INCIDENT DESCRIPTION        │
+                                        │ ANALYZER  (phase_2-of_project.py)    │
+                                        │                                      │
+                                        │ 1. Re-input `problem` & `.lower()`   │
+                                        │ 2. Keyword `.find()` & `.count()`    │
+                                        │    (12 core IT terms)                │
+                                        │ 3. Phrase cleanup via `.replace()`   │
+                                        │    ("not working" -> "unavailable")  │
+                                        │ 4. `.split()` into `words` list ──►  │
+                                        │    Convert to `problem_words` (set)  │
+                                        └──────────────────┬───────────────────┘
+                                                           │
+                                                           ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 3: PRIORITY & CATEGORY INTELLIGENCE  (phase_2-of_project.py)           │
+│                                                                              │
+│  ┌────────────────────────────────────┐ ┌──────────────────────────────────┐ │
+│  │ A. Category & Team Routing         │ │ B. Priority Triage               │ │
+│  │ `problem_words.intersection(...)`  │ │ `problem_words.intersection(...)`│ │
+│  │                                    │ │                                  │ │
+│  │ • network_keywords ──► Network     │ │ • critical_keywords ──► Critical │ │
+│  │ • server_keywords  ──► Server      │ │ • high_keywords     ──► High     │ │
+│  │ • hardware_keywords──► Hardware    │ │ • medium_keywords   ──► Medium   │ │
+│  │ • software_keywords──► Software    │ │ • low_keywords      ──► Low      │ │
+│  │ • auth_keywords    ──► Auth Team   │ │ • (no match)        ──► Normal   │ │
+│  │ • (no match)       ──► General IT  │ │                                  │ │
+│  └─────────────────┬──────────────────┘ └────────────────┬─────────────────┘ │
+└────────────────────┼─────────────────────────────────────┼───────────────────┘
+                     └──────────────────┬──────────────────┘
+                                        │
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ PHASE 4: INCIDENT MANAGEMENT SYSTEM  (phase_2-of_project.py)                 │
+│                                                                              │
+│  1. Update `incident` dict with automated Category, Team, Priority, Status  │
+│  2. Incident Search ──► Prompt `search_id` == `incident["incident_id"]`      │
+│     ├── Match ────► Print Incident Details                                   │
+│     └── No Match ─► Print "Incident not found"                               │
+│  3. Status Lifecycle Update ──► Input choice:                                │
+│     [ Open | In Progress | Resolved | Closed ] ──► Update `incident["status"]`│
+│  4. Print Final Incident Record                                              │
+└───────────────────────────────────────┬──────────────────────────────────────┘
+                                        │
+                                        ▼
+                                    [ END ]
